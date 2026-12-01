@@ -1,0 +1,629 @@
+{
+ "milestones": [
+  {
+   "title": "H1 - Proyecto iniciado y planificado",
+   "due_on": "2027-01-27T23:59:59Z",
+   "description": "Actividades: ACT-01, ACT-02"
+  },
+  {
+   "title": "H2 - Línea base de requisitos aprobada",
+   "due_on": "2027-02-04T23:59:59Z",
+   "description": "Actividades: ACT-03, ACT-04, ACT-05"
+  },
+  {
+   "title": "H3 - Arquitectura y diseño aprobados",
+   "due_on": "2027-02-25T23:59:59Z",
+   "description": "Actividades: ACT-06, ACT-07, ACT-08, ACT-09, ACT-10"
+  },
+  {
+   "title": "H4 - Incremento 1: usuarios, roles y auditorías",
+   "due_on": "2027-04-08T23:59:59Z",
+   "description": "Actividades: ACT-11, ACT-12, ACT-13"
+  },
+  {
+   "title": "H5 - Incremento 2: importación y gestión de datos financieros",
+   "due_on": "2027-04-01T23:59:59Z",
+   "description": "Actividades: ACT-14, ACT-15"
+  },
+  {
+   "title": "H6 - Incremento 3: análisis, hallazgos e informes",
+   "due_on": "2027-04-30T23:59:59Z",
+   "description": "Actividades: ACT-16, ACT-17, ACT-18, ACT-19"
+  },
+  {
+   "title": "H7 - Sistema verificado y validado",
+   "due_on": "2027-06-01T23:59:59Z",
+   "description": "Actividades: ACT-20, ACT-21, ACT-22, ACT-23, ACT-24, ACT-25"
+  },
+  {
+   "title": "H8 - AuditTrack en producción y cierre",
+   "due_on": "2027-06-18T23:59:59Z",
+   "description": "Actividades: ACT-26, ACT-27, ACT-28, ACT-29"
+  }
+ ],
+ "issues": [
+  {
+   "code": "RSG-01",
+   "title": "[RSG-01] API del software contable no disponible o incompatible",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "AB",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nCada software contable del mercado expone datos distintos: algunos tienen API limitada, sin entorno de pruebas o solo en ciertos planes de pago. El requisito de interfaz deja el mecanismo definitivo sin definir.\n\n### Efecto (El impacto en el proyecto)\n\nACT-15 se retrasa. Como está en la ruta crítica, cada día perdido desplaza el cierre. RF-10 queda incompleto y N-8 insatisfecha.\n\nVínculos: RF-10, N-8, ACT-09, ACT-15.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Ejecutar ACT-09 (spike) antes de construir, con una sola API acordada en el contrato. Diseñar un modelo canónico de transacción para que API, CSV y Excel compartan validación.\n\n[Contingencia] Si a la mitad de ACT-15 no hay conexión estable, entregar RF-10 con un conector simulado y operar con CSV/Excel mientras se cierra el conector en garantía.\n\nExposición: 9 (Alto). Residual esperado: 4 (Medio).\nCategoría: Externa. Disparador: El spike no logra leer un balance completo en 3 días.\nRol responsable: AB — Arquitectura y backend (Python/SQL)."
+  },
+  {
+   "code": "RSG-02",
+   "title": "[RSG-02] No cumplir 10.000 transacciones en menos de 5 s con todas las reglas activas",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "AB",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nEl umbral del RNF-01 no dice cuántas reglas se ejecutan. La detección de duplicados compara transacciones entre sí y puede crecer de forma cuadrática.\n\n### Efecto (El impacto en el proyecto)\n\nRNF-01 no conforme en ACT-22, rediseño tardío del motor y retraso en la ruta crítica.\n\nVínculos: RNF-01, RF-11, ACT-09, ACT-16, ACT-22.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Medir en ACT-09 con datos sintéticos, usar consultas por conjuntos e índices en SQL y comparar duplicados por huella (hash). Incluir la prueba de 10.000 transacciones en la integración continua.\n\n[Contingencia] Precalcular agregados al importar y ejecutar en segundo plano las reglas costosas, con control de cambios.\n\nExposición: 6 (Alto). Residual esperado: 3 (Medio).\nCategoría: Técnica. Disparador: La prueba automática supera 4 s.\nRol responsable: AB — Arquitectura y backend (Python/SQL)."
+  },
+  {
+   "code": "RSG-03",
+   "title": "[RSG-03] El motor omite hallazgos o genera demasiados falsos positivos",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "QA",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLa materialidad y los umbrales los configura cada auditor (RF-26) y no existe un conjunto de referencia con la respuesta correcta para validar el motor.\n\n### Efecto (El impacto en el proyecto)\n\nEl auditor puede emitir conclusiones equivocadas o descartar las alertas. Se incumple la meta de -20 % de errores.\n\nVínculos: RF-11, RF-26, N-2, ACT-16, ACT-20.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Construir en ACT-20 lotes sintéticos con errores sembrados y medir precisión y exhaustividad de cada regla. Documentar que el sistema apoya y no reemplaza el juicio profesional del auditor.\n\n[Contingencia] Desactivar la regla defectuosa por configuración y repetir el análisis de las auditorías abiertas.\n\nExposición: 6 (Alto). Residual esperado: 3 (Medio).\nCategoría: Técnica. Disparador: Exhaustividad menor que 95 % sobre errores sembrados.\nRol responsable: QA — Aseguramiento de calidad."
+  },
+  {
+   "code": "RSG-04",
+   "title": "[RSG-04] Compromiso de disponibilidad contradictorio (90 % frente a 99,9 %)",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nEl modelo verbal exige 99,9 % de actividad y el mapa de procesos también lo cita, pero el RNF-03 registrado declara 90 % mensual.\n\n### Efecto (El impacto en el proyecto)\n\nSe diseñaría para unas 72 h de caída al mes cuando el cliente espera unas 43 min. Habría incumplimiento contractual y rediseño de infraestructura.\n\nVínculos: RNF-03, N-7, ACT-05, ACT-10.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Corregir RNF-03 a 99,9 % antes de aprobar la línea base (ACT-05) y verificar cada RNF contra el modelo verbal con una lista de control.\n\n[Contingencia] Si se detecta después del diseño, tramitar el cambio y financiarlo con la reserva de contingencia.\n\nExposición: 9 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Gestión. Disparador: Cualquier RNF con umbral distinto al del modelo verbal.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-05",
+   "title": "[RSG-05] Exposición de datos financieros entre empresas o auditorías",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DS",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nVarias empresas y auditores externos comparten la plataforma, y un mismo usuario participa en varias auditorías con permisos distintos.\n\n### Efecto (El impacto en el proyecto)\n\nFuga de información confidencial, pérdida de confianza de inversores y posible responsabilidad legal.\n\nVínculos: RNF-08, RF-19, ACT-07, ACT-23.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Filtrar por empresa y auditoría en la capa de datos y no solo en la interfaz. Cifrar en tránsito y en reposo, y automatizar pruebas de acceso cruzado por rol.\n\n[Contingencia] Revocar sesiones, aislar el módulo, revisar la bitácora y notificar a los afectados según el procedimiento de incidentes.\n\nExposición: 6 (Alto). Residual esperado: 3 (Medio).\nCategoría: Datos y seguridad. Disparador: Una prueba de acceso cruzado devuelve datos ajenos.\nRol responsable: DS — DevOps, seguridad y backend."
+  },
+  {
+   "code": "RSG-06",
+   "title": "[RSG-06] Pérdida de segregación de funciones por el acceso administrativo transversal",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nRF-03 permite al administrador actuar como auditor y como gerente. Quien administra los accesos también podría alterar hallazgos.\n\n### Efecto (El impacto en el proyecto)\n\nSe compromete la independencia que la auditoría exige. Los resultados pierden valor probatorio aunque el software funcione bien.\n\nVínculos: RF-03, RF-12, RF-18, ACT-03, ACT-07.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Rediseñar RF-03 en ACT-03: el administrador no puede modificar hallazgos ni criterios de una auditoría sin asignación explícita y temporal, con motivo registrado en la bitácora.\n\n[Contingencia] Exigir una segunda aprobación para toda acción administrativa sobre una auditoría abierta.\n\nExposición: 6 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Normativa y legal. Disparador: Un perfil administrativo edita un hallazgo sin asignación.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-07",
+   "title": "[RSG-07] El bloqueo por retiro supera 10 s o pierde trabajo guardado",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DS",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nRF-21 exige distinguir lo ya guardado de lo no guardado mientras el usuario sigue escribiendo. Además, el Paso 1 dice «al menos 10 segundos», que se lee como mínimo y no como máximo.\n\n### Efecto (El impacto en el proyecto)\n\nUn usuario retirado sigue operando, o se descartan aportes legítimos. Se incumple el requisito de calidad de la extensión.\n\nVínculos: RF-20, RF-21, ACT-13, ACT-23.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Corregir la redacción a «a lo sumo 10 segundos». Verificar el permiso en el servidor en cada operación y usar el aviso en pantalla solo como complemento. Probar la concurrencia entre guardar y retirar.\n\n[Contingencia] Invalidar la sesión completa de esa auditoría y restaurar desde la bitácora.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Técnica. Disparador: El percentil 95 del bloqueo supera 8 s.\nRol responsable: DS — DevOps, seguridad y backend."
+  },
+  {
+   "code": "RSG-08",
+   "title": "[RSG-08] Incumplimiento en el tratamiento de datos personales",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLos libros contables contienen datos de terceros (clientes, proveedores, empleados) y la nube puede alojarlos fuera de Colombia. Aplica la Ley 1581 de 2012.\n\n### Efecto (El impacto en el proyecto)\n\nSanciones, suspensión del tratamiento o bloqueo del paso a producción.\n\nVínculos: RNF-08, N-7, ACT-02, ACT-07.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nTransferir (Pasar el impacto a un tercero, ej. garantías)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Fijar por contrato que la empresa cliente es responsable y la consultora es encargada del tratamiento. Exigir al proveedor de nube cláusulas de transmisión de datos y constituir póliza. Usar solo datos sintéticos o anonimizados en pruebas.\n\n[Contingencia] Activar asesoría legal y migrar a una región autorizada.\n\nExposición: 6 (Alto). Residual esperado: 3 (Medio).\nCategoría: Normativa y legal. Disparador: Datos reales detectados en un entorno de pruebas.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-09",
+   "title": "[RSG-09] Bitácora alterable por personal con acceso a la base de datos",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DS",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nRF-18 garantiza inmutabilidad frente a los usuarios de la aplicación, pero no frente a quien administra la base de datos.\n\n### Efecto (El impacto en el proyecto)\n\nLa trazabilidad pierde valor como evidencia (N-3) y RNF-14 se cumple solo en apariencia.\n\nVínculos: RF-18, RNF-14, N-3, ACT-06, ACT-11.\n\n### Probabilidad de ocurrencia\n\nBaja\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Bitácora de solo adición con encadenamiento de huellas y credenciales separadas para su escritura.\n\n[Contingencia] Verificar la cadena, restaurar desde copia externa y registrar el incidente.\n\nExposición: 3 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Datos y seguridad. Disparador: Falla la verificación diaria de la cadena.\nRol responsable: DS — DevOps, seguridad y backend."
+  },
+  {
+   "code": "RSG-10",
+   "title": "[RSG-10] Política de conservación de evidencias sin definir",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nRNF-14 remite a una «política definida» que no existe. En Colombia los papeles del comerciante se conservan diez años (Ley 962 de 2005, art. 28).\n\n### Efecto (El impacto en el proyecto)\n\nCosto de almacenamiento subestimado o eliminación de evidencia que debía conservarse.\n\nVínculos: RNF-14, N-3, ACT-03.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Definir en ACT-03 el plazo de conservación y quién responde por los datos al terminar el contrato.\n\n[Contingencia] Suspender todo borrado y entregar al cliente una exportación verificable.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Normativa y legal. Disparador: ACT-05 llega sin plazo de conservación aprobado.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-11",
+   "title": "[RSG-11] Metas de -30 % y -20 % imposibles de demostrar",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "QA",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLas metas se comparan con «procesos manuales», pero no existe una medición previa de tiempo ni de errores.\n\n### Efecto (El impacto en el proyecto)\n\nEl proyecto puede terminar sin poder probar el beneficio prometido, y la aceptación queda sujeta a discusión.\n\nVínculos: N-1, ACT-04, ACT-28.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Ejecutar ACT-04 para medir una auditoría manual de referencia antes de construir y repetir la misma auditoría en el piloto (ACT-28).\n\n[Contingencia] Reconstruir la línea base con registros históricos del cliente y acordar un rango de tolerancia.\n\nExposición: 6 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Gestión. Disparador: ACT-04 sin caso de referencia en la semana 2.\nRol responsable: QA — Aseguramiento de calidad."
+  },
+  {
+   "code": "RSG-12",
+   "title": "[RSG-12] Usuarios clave no disponibles por cierre contable y temporada tributaria",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nEl proyecto inicia en enero. En el primer trimestre se preparan estados financieros y asambleas ordinarias, y luego llega la temporada de renta: auditores y contadores están en su pico de trabajo.\n\n### Efecto (El impacto en el proyecto)\n\nTalleres de requisitos (ACT-03) y línea base manual (ACT-04) sin participantes. ACT-03 está en la ruta crítica.\n\nVínculos: ACT-03, ACT-04, ACT-24, ACT-28.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Pactar la agenda antes del inicio, hacer talleres de máximo 90 min y designar un suplente por rol. Validar por escrito lo que no requiera reunión.\n\n[Contingencia] Trabajar con contadores externos asesores y ratificar luego con el cliente.\n\nExposición: 6 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Usuario y adopción. Disparador: Dos talleres aplazados en la misma semana.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-13",
+   "title": "[RSG-13] No alcanzar SUS de 80 ni la curva de aprendizaje de 2 h",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "FU",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nConviven perfiles muy distintos (auditor, contador, gerente, director), y RF-23 y RF-26 son pantallas técnicamente densas.\n\n### Efecto (El impacto en el proyecto)\n\nRNF-04 y RNF-05 no conformes al final, con rediseño de interfaz tardío.\n\nVínculos: RNF-04, RNF-05, RF-23, RF-26, ACT-08, ACT-24.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Probar el prototipo con usuarios en ACT-08, ofrecer perfiles de mapeo y reglas predefinidas, y ayuda en contexto.\n\n[Contingencia] Corregir en ACT-25 las tareas con peor puntaje y reforzar la capacitación.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Usuario y adopción. Disparador: SUS del prototipo menor que 70.\nRol responsable: FU — Frontend y UX (JavaScript)."
+  },
+  {
+   "code": "RSG-14",
+   "title": "[RSG-14] Gráficos e informes no accesibles según WCAG 2.1 AA",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "FU",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLos paneles comunican con color y figuras, y las bibliotecas de gráficos suelen no ser legibles por lectores de pantalla.\n\n### Efecto (El impacto en el proyecto)\n\nRNF-06 no conforme y exclusión de usuarios con discapacidad.\n\nVínculos: RNF-06, RF-16, RF-29, RF-30, ACT-19, ACT-24.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Elegir la biblioteca de gráficos por su accesibilidad, ofrecer siempre tabla equivalente y revisar contraste y teclado en cada incremento.\n\n[Contingencia] Entregar la vista tabular como alternativa conforme y corregir el gráfico en garantía.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Usuario y adopción. Disparador: Errores de nivel A o AA en la revisión automática.\nRol responsable: FU — Frontend y UX (JavaScript)."
+  },
+  {
+   "code": "RSG-15",
+   "title": "[RSG-15] Crecimiento del alcance por nuevos conectores y formatos",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLa «integración con software contable existente» no acota cuántos ni cuáles programas.\n\n### Efecto (El impacto en el proyecto)\n\nSe multiplica el esfuerzo de MOD-03 y se excede el plazo fijo de seis meses.\n\nVínculos: RF-07, RF-08, RF-10, ACT-03, ACT-15.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Declarar en el alcance y el contrato un conector por API más CSV y Excel. Los demás son cambios con costo.\n\n[Contingencia] Aplicar control de cambios: intercambiar alcance de igual tamaño en puntos de función o firmar otrosí.\n\nExposición: 6 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Gestión. Disparador: Solicitud de un segundo conector.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-16",
+   "title": "[RSG-16] Caída de terceros que impide el 99,9 %",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DS",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLa disponibilidad compuesta es el producto de la nube, la base de datos, el 2FA y el correo. Con 2FA obligatorio (RNF-09), si cae el proveedor nadie ingresa.\n\n### Efecto (El impacto en el proyecto)\n\nRNF-03 no conforme por causas ajenas al código.\n\nVínculos: RNF-03, RNF-09, RF-17, ACT-06, ACT-10.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nTransferir (Pasar el impacto a un tercero, ej. garantías)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Contratar proveedores con acuerdo de nivel de servicio y compensación, y calcular la disponibilidad compuesta en ACT-06.\n\n[Contingencia] Habilitar un segundo factor alterno (código temporal sin conexión) y enviar el correo por cola con reintentos.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Externa. Disparador: Indisponibilidad del proveedor mayor que 10 min.\nRol responsable: DS — DevOps, seguridad y backend."
+  },
+  {
+   "code": "RSG-17",
+   "title": "[RSG-17] Importación de montos o fechas alterados sin error visible",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "AB",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLos archivos contables colombianos usan coma decimal y punto de miles. Excel reinterpreta fechas y números largos, y los CSV llegan en varias codificaciones. Un valor puede cambiar y seguir siendo válido.\n\n### Efecto (El impacto en el proyecto)\n\nSe auditan cifras falsas. El error es silencioso y contamina análisis, hallazgos e informes.\n\nVínculos: RF-07, RF-08, RF-09, RF-23, RNF-13, ACT-14, ACT-20.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Exigir configuración regional explícita en el mapeo (RF-23), conciliar totales débito/crédito y número de registros contra el origen (RF-09) y pedir confirmación del usuario.\n\n[Contingencia] Revertir el lote completo (RNF-13) e invalidar los análisis derivados.\n\nExposición: 9 (Alto). Residual esperado: 3 (Medio).\nCategoría: Datos y seguridad. Disparador: Diferencia distinta de cero en la conciliación de totales.\nRol responsable: AB — Arquitectura y backend (Python/SQL)."
+  },
+  {
+   "code": "RSG-18",
+   "title": "[RSG-18] Estimación sin datos históricos frente a un plazo fijo",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nEl equipo no tiene velocidad ni productividad medidas, y el plazo de seis meses es una restricción del modelo verbal.\n\n### Efecto (El impacto en el proyecto)\n\nRetraso en la ruta crítica y recorte de pruebas al final.\n\nVínculos: Todas las actividades de la ruta crítica.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Contrastar FPA, Planning Poker y PERT, reservar tiempo tras el cierre planificado y recalibrar con la velocidad observada al terminar el primer sprint.\n\n[Contingencia] Posponer, con aval del cliente, las historias de menor valor (RF-30, RF-28) sin reducir las pruebas.\n\nExposición: 6 (Alto). Residual esperado: 4 (Medio).\nCategoría: Gestión. Disparador: Velocidad observada 20 % menor que el pronóstico.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-19",
+   "title": "[RSG-19] Indisponibilidad de un integrante con rol único",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nSon cinco personas y cada una cubre un rol sin suplente. Los integrantes también tienen carga académica (parciales y finales).\n\n### Efecto (El impacto en el proyecto)\n\nSe detiene la actividad de ese rol. El caso más sensible es arquitectura y backend, dueño de la ruta crítica.\n\nVínculos: ACT-06, ACT-14, ACT-15, ACT-16.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nAceptar (Asumir la consecuencia y tener plan de contingencia)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Contingencia] Cada rol tiene un suplente designado, el código se revisa entre pares y la documentación queda en la wiki. Ante una ausencia mayor que 3 días, el suplente toma la actividad y se usa la reserva de contingencia para horas adicionales.\n\nExposición: 4 (Medio). Residual esperado: 4 (Medio).\nCategoría: Gestión. Disparador: Ausencia mayor que 3 días hábiles.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-20",
+   "title": "[RSG-20] Cambio normativo contable o tributario durante el proyecto",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nLas normas de información financiera, de aseguramiento y tributarias pueden cambiar en el periodo, por ejemplo en criterios o formatos.\n\n### Efecto (El impacto en el proyecto)\n\nReglas de análisis o formatos desactualizados al desplegar.\n\nVínculos: RF-22, RF-26, N-2.\n\n### Probabilidad de ocurrencia\n\nBaja\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nAceptar (Asumir la consecuencia y tener plan de contingencia)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Contingencia] Mantener las reglas como configuración (RF-26) y no como código. Al publicarse un cambio, evaluar el impacto con el asesor contable y tramitarlo como cambio de alcance.\n\nExposición: 2 (Bajo). Residual esperado: 1 (Bajo).\nCategoría: Normativa y legal. Disparador: Publicación de una norma que afecte un criterio configurado.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-21",
+   "title": "[RSG-21] Escalabilidad sin volumen objetivo definido",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DP",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nRNF-07 exige soportar «el volumen objetivo acordado», pero ese volumen no está acordado.\n\n### Efecto (El impacto en el proyecto)\n\nEl requisito no es verificable. Puede haber sobrecosto por sobredimensionar o degradación por quedarse corto.\n\nVínculos: RNF-07, ACT-03, ACT-22.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Acordar en ACT-03 usuarios concurrentes, auditorías activas y transacciones por empresa, y reescribir la métrica de RNF-07.\n\n[Contingencia] Adoptar por defecto un múltiplo de 10 sobre RNF-01 como volumen de prueba en ACT-22.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Técnica. Disparador: ACT-05 llega sin cifra aprobada para RNF-07.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+  },
+  {
+   "code": "RSG-22",
+   "title": "[RSG-22] Contenido malicioso en archivos importados o exportados",
+   "labels": [
+    "riesgo"
+   ],
+   "role": "DS",
+   "milestone": null,
+   "body": "### Causa (El origen)\n\nUna celda que empieza por =, +, - o @ puede ejecutarse como fórmula al abrir el informe en Excel. También se reciben soportes adjuntos (RF-27).\n\n### Efecto (El impacto en el proyecto)\n\nCompromiso del equipo del gerente o del auditor que abre el informe, con AuditTrack como vector.\n\nVínculos: RF-08, RF-15, RF-27, ACT-18, ACT-23.\n\n### Probabilidad de ocurrencia\n\nBaja\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Neutralizar fórmulas al exportar (RF-15), validar tipo y tamaño, y analizar los adjuntos antes de guardarlos.\n\n[Contingencia] Retirar el archivo, bloquear la descarga y avisar a quienes lo obtuvieron.\n\nExposición: 3 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Datos y seguridad. Disparador: El analizador detecta contenido activo.\nRol responsable: DS — DevOps, seguridad y backend."
+  },
+  {
+   "code": "ACT-01",
+   "title": "[ACT-01] Iniciar el proyecto y consolidar el plan base",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "DP",
+   "milestone": "H1 - Proyecto iniciado y planificado",
+   "start": "2027-01-18",
+   "target": "2027-01-22",
+   "body": "### Descripción de la actividad\n\nReunión de inicio, acuerdo de trabajo, tablero de GitHub y plan base (alcance, cronograma, presupuesto).\n\n- **Predecesoras:** ninguna\n- **Semana de inicio:** 1\n- **Semana de fin:** 1\n- **Fechas (Start date / Target date):** 2027-01-18 / 2027-01-22\n- **Roles y dedicación:** DP 75 %, AB 50 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 3\n- **Más probable (M):** 4\n- **Pesimista (P):** 6\n- **Tiempo Esperado (TE):** 4,17\n- **Desviación Estándar (σ):** 0,50\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 0,00\n- **Fin más temprano (EF):** 4,17\n- **Inicio más tardío (LS):** 0,00\n- **Fin más tardío (LF):** 4,17\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-02",
+   "title": "[ACT-02] Planificar calidad, seguridad y riesgos",
+   "labels": [
+    "actividad"
+   ],
+   "role": "QA",
+   "milestone": "H1 - Proyecto iniciado y planificado",
+   "start": "2027-01-22",
+   "target": "2027-01-27",
+   "body": "### Descripción de la actividad\n\nEstrategia de riesgos, umbrales, plan de pruebas de los RNF y política de protección de datos.\n\n- **Predecesoras:** [ACT-01]\n- **Semana de inicio:** 1\n- **Semana de fin:** 2\n- **Fechas (Start date / Target date):** 2027-01-22 / 2027-01-27\n- **Roles y dedicación:** QA 75 %, DS 75 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 2\n- **Más probable (M):** 3\n- **Pesimista (P):** 5\n- **Tiempo Esperado (TE):** 3,17\n- **Desviación Estándar (σ):** 0,50\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 4,17\n- **Fin más temprano (EF):** 7,33\n- **Inicio más tardío (LS):** 8,17\n- **Fin más tardío (LF):** 11,33\n- **Holgura:** 4,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-03",
+   "title": "[ACT-03] Refinar RF y RNF con auditores y contadores",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "DP",
+   "milestone": "H2 - Línea base de requisitos aprobada",
+   "start": "2027-01-22",
+   "target": "2027-02-02",
+   "body": "### Descripción de la actividad\n\nTalleres por módulo, cierre de criterios de aceptación pendientes (RF-01, RF-02) y de métricas abiertas (RNF-03, RNF-07, RNF-14).\n\n- **Predecesoras:** [ACT-01]\n- **Semana de inicio:** 1\n- **Semana de fin:** 3\n- **Fechas (Start date / Target date):** 2027-01-22 / 2027-02-02\n- **Roles y dedicación:** DP 75 %, AB 50 %, FU 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 5\n- **Más probable (M):** 7\n- **Pesimista (P):** 10\n- **Tiempo Esperado (TE):** 7,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 4,17\n- **Fin más temprano (EF):** 11,33\n- **Inicio más tardío (LS):** 4,17\n- **Fin más tardío (LF):** 11,33\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-04",
+   "title": "[ACT-04] Medir la línea base del proceso manual de auditoría",
+   "labels": [
+    "actividad"
+   ],
+   "role": "QA",
+   "milestone": "H2 - Línea base de requisitos aprobada",
+   "start": "2027-01-22",
+   "target": "2027-01-29",
+   "body": "### Descripción de la actividad\n\nMedir tiempo y errores de una auditoría manual de referencia, para poder demostrar después las metas de -30 % y -20 %.\n\n- **Predecesoras:** [ACT-01]\n- **Semana de inicio:** 1\n- **Semana de fin:** 2\n- **Fechas (Start date / Target date):** 2027-01-22 / 2027-01-29\n- **Roles y dedicación:** QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 5\n- **Pesimista (P):** 8\n- **Tiempo Esperado (TE):** 5,33\n- **Desviación Estándar (σ):** 0,67\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 4,17\n- **Fin más temprano (EF):** 9,50\n- **Inicio más tardío (LS):** 89,33\n- **Fin más tardío (LF):** 94,67\n- **Holgura:** 85,17\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-05",
+   "title": "[ACT-05] Aprobar la línea base de requisitos",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "DP",
+   "milestone": "H2 - Línea base de requisitos aprobada",
+   "start": "2027-02-02",
+   "target": "2027-02-04",
+   "body": "### Descripción de la actividad\n\nRevisión de consistencia y aprobación formal de los 30 RF y 14 RNF.\n\n- **Predecesoras:** [ACT-02], [ACT-03]\n- **Semana de inicio:** 3\n- **Semana de fin:** 3\n- **Fechas (Start date / Target date):** 2027-02-02 / 2027-02-04\n- **Roles y dedicación:** DP 75 %, QA 50 %, AB 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 1\n- **Más probable (M):** 2\n- **Pesimista (P):** 4\n- **Tiempo Esperado (TE):** 2,17\n- **Desviación Estándar (σ):** 0,50\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 11,33\n- **Fin más temprano (EF):** 13,50\n- **Inicio más tardío (LS):** 11,33\n- **Fin más tardío (LF):** 13,50\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-06",
+   "title": "[ACT-06] Diseñar la arquitectura y el modelo de datos SQL",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "AB",
+   "milestone": "H3 - Arquitectura y diseño aprobados",
+   "start": "2027-02-04",
+   "target": "2027-02-16",
+   "body": "### Descripción de la actividad\n\nArquitectura modular, modelo relacional, bitácora de solo adición y modelo canónico de transacción contable.\n\n- **Predecesoras:** [ACT-05]\n- **Semana de inicio:** 3\n- **Semana de fin:** 5\n- **Fechas (Start date / Target date):** 2027-02-04 / 2027-02-16\n- **Roles y dedicación:** AB 100 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 6\n- **Más probable (M):** 8\n- **Pesimista (P):** 12\n- **Tiempo Esperado (TE):** 8,33\n- **Desviación Estándar (σ):** 1,00\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 13,50\n- **Fin más temprano (EF):** 21,83\n- **Inicio más tardío (LS):** 13,50\n- **Fin más tardío (LF):** 21,83\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-07",
+   "title": "[ACT-07] Diseñar seguridad, permisos y cumplimiento",
+   "labels": [
+    "actividad"
+   ],
+   "role": "DS",
+   "milestone": "H3 - Arquitectura y diseño aprobados",
+   "start": "2027-02-04",
+   "target": "2027-02-11",
+   "body": "### Descripción de la actividad\n\nRBAC por auditoría, 2FA, cifrado en tránsito y en reposo, segregación de funciones y tratamiento de datos personales.\n\n- **Predecesoras:** [ACT-05]\n- **Semana de inicio:** 3\n- **Semana de fin:** 4\n- **Fechas (Start date / Target date):** 2027-02-04 / 2027-02-11\n- **Roles y dedicación:** DS 100 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 3\n- **Más probable (M):** 5\n- **Pesimista (P):** 8\n- **Tiempo Esperado (TE):** 5,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 13,50\n- **Fin más temprano (EF):** 18,67\n- **Inicio más tardío (LS):** 18,00\n- **Fin más tardío (LF):** 23,17\n- **Holgura:** 4,50\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-08",
+   "title": "[ACT-08] Diseñar la interfaz accesible (UX/UI)",
+   "labels": [
+    "actividad"
+   ],
+   "role": "FU",
+   "milestone": "H3 - Arquitectura y diseño aprobados",
+   "start": "2027-02-04",
+   "target": "2027-02-16",
+   "body": "### Descripción de la actividad\n\nPrototipos por rol conforme a WCAG 2.1 AA y primera prueba de usabilidad con prototipo.\n\n- **Predecesoras:** [ACT-05]\n- **Semana de inicio:** 3\n- **Semana de fin:** 5\n- **Fechas (Start date / Target date):** 2027-02-04 / 2027-02-16\n- **Roles y dedicación:** FU 100 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 6\n- **Más probable (M):** 8\n- **Pesimista (P):** 11\n- **Tiempo Esperado (TE):** 8,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 13,50\n- **Fin más temprano (EF):** 21,67\n- **Inicio más tardío (LS):** 21,17\n- **Fin más tardío (LF):** 29,33\n- **Holgura:** 7,67\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-09",
+   "title": "[ACT-09] Prueba técnica: API contable y 10.000 transacciones",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "AB",
+   "milestone": "H3 - Arquitectura y diseño aprobados",
+   "start": "2027-02-16",
+   "target": "2027-02-25",
+   "body": "### Descripción de la actividad\n\nSpike que prueba la integración con un software contable real y el objetivo de menos de 5 s antes de construir.\n\n- **Predecesoras:** [ACT-06]\n- **Semana de inicio:** 5\n- **Semana de fin:** 6\n- **Fechas (Start date / Target date):** 2027-02-16 / 2027-02-25\n- **Roles y dedicación:** AB 100 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 6\n- **Pesimista (P):** 10\n- **Tiempo Esperado (TE):** 6,33\n- **Desviación Estándar (σ):** 1,00\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 21,83\n- **Fin más temprano (EF):** 28,17\n- **Inicio más tardío (LS):** 21,83\n- **Fin más tardío (LF):** 28,17\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-10",
+   "title": "[ACT-10] Preparar la infraestructura en la nube y CI/CD",
+   "labels": [
+    "actividad"
+   ],
+   "role": "DS",
+   "milestone": "H3 - Arquitectura y diseño aprobados",
+   "start": "2027-02-16",
+   "target": "2027-02-24",
+   "body": "### Descripción de la actividad\n\nEntornos de desarrollo, pruebas y producción, base de datos SQL, copias de respaldo y monitoreo.\n\n- **Predecesoras:** [ACT-06], [ACT-07]\n- **Semana de inicio:** 5\n- **Semana de fin:** 6\n- **Fechas (Start date / Target date):** 2027-02-16 / 2027-02-24\n- **Roles y dedicación:** DS 100 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 6\n- **Pesimista (P):** 9\n- **Tiempo Esperado (TE):** 6,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 21,83\n- **Fin más temprano (EF):** 28,00\n- **Inicio más tardío (LS):** 23,17\n- **Fin más tardío (LF):** 29,33\n- **Holgura:** 1,33\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-11",
+   "title": "[ACT-11] Construir MOD-01: usuarios, roles, 2FA y bitácora",
+   "labels": [
+    "actividad"
+   ],
+   "role": "DS",
+   "milestone": "H4 - Incremento 1: usuarios, roles y auditorías",
+   "start": "2027-02-25",
+   "target": "2027-03-12",
+   "body": "### Descripción de la actividad\n\nRF-01, RF-02, RF-03, RF-17 y RF-18, con pruebas unitarias.\n\n- **Predecesoras:** [ACT-07], [ACT-08], [ACT-10]\n- **Semana de inicio:** 6\n- **Semana de fin:** 8\n- **Fechas (Start date / Target date):** 2027-02-25 / 2027-03-12\n- **Roles y dedicación:** DS 100 %, FU 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 8\n- **Más probable (M):** 11\n- **Pesimista (P):** 16\n- **Tiempo Esperado (TE):** 11,33\n- **Desviación Estándar (σ):** 1,33\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 28,00\n- **Fin más temprano (EF):** 39,33\n- **Inicio más tardío (LS):** 29,33\n- **Fin más tardío (LF):** 40,67\n- **Holgura:** 1,33\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-12",
+   "title": "[ACT-12] Construir MOD-02: gestión de auditorías",
+   "labels": [
+    "actividad"
+   ],
+   "role": "DS",
+   "milestone": "H4 - Incremento 1: usuarios, roles y auditorías",
+   "start": "2027-03-12",
+   "target": "2027-03-31",
+   "body": "### Descripción de la actividad\n\nRF-04, RF-05, RF-06, RF-19 y RF-22, con pruebas unitarias.\n\n- **Predecesoras:** [ACT-11]\n- **Semana de inicio:** 8\n- **Semana de fin:** 11\n- **Fechas (Start date / Target date):** 2027-03-12 / 2027-03-31\n- **Roles y dedicación:** DS 100 %, FU 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 8\n- **Más probable (M):** 10\n- **Pesimista (P):** 14\n- **Tiempo Esperado (TE):** 10,33\n- **Desviación Estándar (σ):** 1,00\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 39,33\n- **Fin más temprano (EF):** 49,67\n- **Inicio más tardío (LS):** 40,67\n- **Fin más tardío (LF):** 51,00\n- **Holgura:** 1,33\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-13",
+   "title": "[ACT-13] Construir la extensión: retiro y bloqueo de usuarios",
+   "labels": [
+    "actividad"
+   ],
+   "role": "DS",
+   "milestone": "H4 - Incremento 1: usuarios, roles y auditorías",
+   "start": "2027-03-31",
+   "target": "2027-04-08",
+   "body": "### Descripción de la actividad\n\nRF-20 y RF-21: bloqueo en menos de 10 s, aviso en la sesión activa y conservación de aportes.\n\n- **Predecesoras:** [ACT-12]\n- **Semana de inicio:** 11\n- **Semana de fin:** 12\n- **Fechas (Start date / Target date):** 2027-03-31 / 2027-04-08\n- **Roles y dedicación:** DS 100 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 6\n- **Pesimista (P):** 10\n- **Tiempo Esperado (TE):** 6,33\n- **Desviación Estándar (σ):** 1,00\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 49,67\n- **Fin más temprano (EF):** 56,00\n- **Inicio más tardío (LS):** 65,50\n- **Fin más tardío (LF):** 71,83\n- **Holgura:** 15,83\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-14",
+   "title": "[ACT-14] Construir la importación CSV/Excel con mapeo y validación",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "AB",
+   "milestone": "H5 - Incremento 2: importación y gestión de datos financieros",
+   "start": "2027-02-25",
+   "target": "2027-03-16",
+   "body": "### Descripción de la actividad\n\nRF-07, RF-08, RF-09, RF-23, RF-24 y RF-25; transacción única sin cargas parciales (RNF-13).\n\n- **Predecesoras:** [ACT-09]\n- **Semana de inicio:** 6\n- **Semana de fin:** 9\n- **Fechas (Start date / Target date):** 2027-02-25 / 2027-03-16\n- **Roles y dedicación:** AB 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 10\n- **Más probable (M):** 13\n- **Pesimista (P):** 18\n- **Tiempo Esperado (TE):** 13,33\n- **Desviación Estándar (σ):** 1,33\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 28,17\n- **Fin más temprano (EF):** 41,50\n- **Inicio más tardío (LS):** 28,17\n- **Fin más tardío (LF):** 41,50\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-15",
+   "title": "[ACT-15] Construir la integración por API con software contable",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "AB",
+   "milestone": "H5 - Incremento 2: importación y gestión de datos financieros",
+   "start": "2027-03-16",
+   "target": "2027-04-01",
+   "body": "### Descripción de la actividad\n\nRF-10 sobre el modelo canónico de transacción, con reintentos y conciliación de totales.\n\n- **Predecesoras:** [ACT-14]\n- **Semana de inicio:** 9\n- **Semana de fin:** 11\n- **Fechas (Start date / Target date):** 2027-03-16 / 2027-04-01\n- **Roles y dedicación:** AB 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 6\n- **Más probable (M):** 9\n- **Pesimista (P):** 15\n- **Tiempo Esperado (TE):** 9,50\n- **Desviación Estándar (σ):** 1,50\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 41,50\n- **Fin más temprano (EF):** 51,00\n- **Inicio más tardío (LS):** 41,50\n- **Fin más tardío (LF):** 51,00\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-16",
+   "title": "[ACT-16] Construir el motor de análisis y sus reglas",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "AB",
+   "milestone": "H6 - Incremento 3: análisis, hallazgos e informes",
+   "start": "2027-04-02",
+   "target": "2027-04-20",
+   "body": "### Descripción de la actividad\n\nRF-11 y RF-26: materialidad, duplicados y desbalances configurables por auditoría.\n\n- **Predecesoras:** [ACT-12], [ACT-15]\n- **Semana de inicio:** 11\n- **Semana de fin:** 14\n- **Fechas (Start date / Target date):** 2027-04-02 / 2027-04-20\n- **Roles y dedicación:** AB 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 9\n- **Más probable (M):** 12\n- **Pesimista (P):** 18\n- **Tiempo Esperado (TE):** 12,50\n- **Desviación Estándar (σ):** 1,50\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 51,00\n- **Fin más temprano (EF):** 63,50\n- **Inicio más tardío (LS):** 51,00\n- **Fin más tardío (LF):** 63,50\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-17",
+   "title": "[ACT-17] Construir la gestión de hallazgos",
+   "labels": [
+    "actividad"
+   ],
+   "role": "FU",
+   "milestone": "H6 - Incremento 3: análisis, hallazgos e informes",
+   "start": "2027-03-31",
+   "target": "2027-04-12",
+   "body": "### Descripción de la actividad\n\nRF-12, RF-13, RF-27 y RF-28, con soportes adjuntos y notificación.\n\n- **Predecesoras:** [ACT-12]\n- **Semana de inicio:** 11\n- **Semana de fin:** 13\n- **Fechas (Start date / Target date):** 2027-03-31 / 2027-04-12\n- **Roles y dedicación:** FU 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 6\n- **Más probable (M):** 8\n- **Pesimista (P):** 11\n- **Tiempo Esperado (TE):** 8,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 49,67\n- **Fin más temprano (EF):** 57,83\n- **Inicio más tardío (LS):** 55,33\n- **Fin más tardío (LF):** 63,50\n- **Holgura:** 5,67\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-18",
+   "title": "[ACT-18] Construir los informes y la exportación a Excel",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "AB",
+   "milestone": "H6 - Incremento 3: análisis, hallazgos e informes",
+   "start": "2027-04-20",
+   "target": "2027-04-30",
+   "body": "### Descripción de la actividad\n\nRF-14 y RF-15, con RNF-02 (3 s o menos en el 95 % de los casos).\n\n- **Predecesoras:** [ACT-16], [ACT-17]\n- **Semana de inicio:** 14\n- **Semana de fin:** 15\n- **Fechas (Start date / Target date):** 2027-04-20 / 2027-04-30\n- **Roles y dedicación:** AB 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 6\n- **Más probable (M):** 8\n- **Pesimista (P):** 12\n- **Tiempo Esperado (TE):** 8,33\n- **Desviación Estándar (σ):** 1,00\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 63,50\n- **Fin más temprano (EF):** 71,83\n- **Inicio más tardío (LS):** 63,50\n- **Fin más tardío (LF):** 71,83\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-19",
+   "title": "[ACT-19] Construir los paneles, gráficos y comparativas",
+   "labels": [
+    "actividad"
+   ],
+   "role": "FU",
+   "milestone": "H6 - Incremento 3: análisis, hallazgos e informes",
+   "start": "2027-04-20",
+   "target": "2027-04-30",
+   "body": "### Descripción de la actividad\n\nRF-16, RF-29 y RF-30, con alternativa tabular accesible.\n\n- **Predecesoras:** [ACT-16], [ACT-17]\n- **Semana de inicio:** 14\n- **Semana de fin:** 15\n- **Fechas (Start date / Target date):** 2027-04-20 / 2027-04-30\n- **Roles y dedicación:** FU 100 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 6\n- **Más probable (M):** 8\n- **Pesimista (P):** 11\n- **Tiempo Esperado (TE):** 8,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 63,50\n- **Fin más temprano (EF):** 71,67\n- **Inicio más tardío (LS):** 63,67\n- **Fin más tardío (LF):** 71,83\n- **Holgura:** 0,17\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-20",
+   "title": "[ACT-20] Preparar casos de prueba y datos contables sintéticos",
+   "labels": [
+    "actividad"
+   ],
+   "role": "QA",
+   "milestone": "H7 - Sistema verificado y validado",
+   "start": "2027-02-04",
+   "target": "2027-02-12",
+   "body": "### Descripción de la actividad\n\nCasos por RF/RNF y lotes sintéticos con errores sembrados (duplicados, desbalances, separador decimal).\n\n- **Predecesoras:** [ACT-05]\n- **Semana de inicio:** 3\n- **Semana de fin:** 4\n- **Fechas (Start date / Target date):** 2027-02-04 / 2027-02-12\n- **Roles y dedicación:** QA 100 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 6\n- **Pesimista (P):** 9\n- **Tiempo Esperado (TE):** 6,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 13,50\n- **Fin más temprano (EF):** 19,67\n- **Inicio más tardío (LS):** 65,67\n- **Fin más tardío (LF):** 71,83\n- **Holgura:** 52,17\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-21",
+   "title": "[ACT-21] Ejecutar pruebas de integración y regresión",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "QA",
+   "milestone": "H7 - Sistema verificado y validado",
+   "start": "2027-04-30",
+   "target": "2027-05-13",
+   "body": "### Descripción de la actividad\n\nFlujo completo: crear auditoría, importar, analizar, registrar hallazgos e informar.\n\n- **Predecesoras:** [ACT-13], [ACT-18], [ACT-19], [ACT-20]\n- **Semana de inicio:** 15\n- **Semana de fin:** 17\n- **Fechas (Start date / Target date):** 2027-04-30 / 2027-05-13\n- **Roles y dedicación:** QA 100 %, DS 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 5\n- **Más probable (M):** 7\n- **Pesimista (P):** 11\n- **Tiempo Esperado (TE):** 7,33\n- **Desviación Estándar (σ):** 1,00\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 71,83\n- **Fin más temprano (EF):** 79,17\n- **Inicio más tardío (LS):** 71,83\n- **Fin más tardío (LF):** 79,17\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-22",
+   "title": "[ACT-22] Ejecutar pruebas de rendimiento, carga y disponibilidad",
+   "labels": [
+    "actividad"
+   ],
+   "role": "AB",
+   "milestone": "H7 - Sistema verificado y validado",
+   "start": "2027-05-13",
+   "target": "2027-05-20",
+   "body": "### Descripción de la actividad\n\nRNF-01, RNF-02, RNF-03, RNF-07 y RNF-10.\n\n- **Predecesoras:** [ACT-21]\n- **Semana de inicio:** 17\n- **Semana de fin:** 18\n- **Fechas (Start date / Target date):** 2027-05-13 / 2027-05-20\n- **Roles y dedicación:** AB 50 %, DS 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 5\n- **Pesimista (P):** 8\n- **Tiempo Esperado (TE):** 5,33\n- **Desviación Estándar (σ):** 0,67\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 79,17\n- **Fin más temprano (EF):** 84,50\n- **Inicio más tardío (LS):** 79,83\n- **Fin más tardío (LF):** 85,17\n- **Holgura:** 0,67\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-23",
+   "title": "[ACT-23] Ejecutar pruebas de seguridad y penetración",
+   "labels": [
+    "actividad"
+   ],
+   "role": "DS",
+   "milestone": "H7 - Sistema verificado y validado",
+   "start": "2027-05-13",
+   "target": "2027-05-20",
+   "body": "### Descripción de la actividad\n\nRNF-08, RNF-09 y RNF-14; aislamiento entre auditorías y bloqueo por retiro.\n\n- **Predecesoras:** [ACT-21]\n- **Semana de inicio:** 17\n- **Semana de fin:** 18\n- **Fechas (Start date / Target date):** 2027-05-13 / 2027-05-20\n- **Roles y dedicación:** DS 50 %, QA 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 5\n- **Pesimista (P):** 8\n- **Tiempo Esperado (TE):** 5,33\n- **Desviación Estándar (σ):** 0,67\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 79,17\n- **Fin más temprano (EF):** 84,50\n- **Inicio más tardío (LS):** 79,83\n- **Fin más tardío (LF):** 85,17\n- **Holgura:** 0,67\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-24",
+   "title": "[ACT-24] Evaluar usabilidad, aprendizaje y accesibilidad",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "FU",
+   "milestone": "H7 - Sistema verificado y validado",
+   "start": "2027-05-13",
+   "target": "2027-05-21",
+   "body": "### Descripción de la actividad\n\nRNF-04 (2 h o menos), RNF-05 (SUS de 80 o más), RNF-06 (WCAG 2.1 AA) y RNF-12.\n\n- **Predecesoras:** [ACT-21]\n- **Semana de inicio:** 17\n- **Semana de fin:** 18\n- **Fechas (Start date / Target date):** 2027-05-13 / 2027-05-21\n- **Roles y dedicación:** FU 100 %, QA 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 6\n- **Pesimista (P):** 8\n- **Tiempo Esperado (TE):** 6,00\n- **Desviación Estándar (σ):** 0,67\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 79,17\n- **Fin más temprano (EF):** 85,17\n- **Inicio más tardío (LS):** 79,17\n- **Fin más tardío (LF):** 85,17\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-25",
+   "title": "[ACT-25] Corregir defectos y ejecutar la regresión final",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "AB",
+   "milestone": "H7 - Sistema verificado y validado",
+   "start": "2027-05-21",
+   "target": "2027-06-01",
+   "body": "### Descripción de la actividad\n\nCorrección priorizada por severidad y cierre de los RNF no conformes.\n\n- **Predecesoras:** [ACT-22], [ACT-23], [ACT-24]\n- **Semana de inicio:** 18\n- **Semana de fin:** 20\n- **Fechas (Start date / Target date):** 2027-05-21 / 2027-06-01\n- **Roles y dedicación:** AB 100 %, FU 100 %, QA 100 %, DS 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 6\n- **Pesimista (P):** 10\n- **Tiempo Esperado (TE):** 6,33\n- **Desviación Estándar (σ):** 1,00\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 85,17\n- **Fin más temprano (EF):** 91,50\n- **Inicio más tardío (LS):** 85,17\n- **Fin más tardío (LF):** 91,50\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-26",
+   "title": "[ACT-26] Elaborar manuales y material de capacitación",
+   "labels": [
+    "actividad"
+   ],
+   "role": "DP",
+   "milestone": "H8 - AuditTrack en producción y cierre",
+   "start": "2027-04-30",
+   "target": "2027-05-11",
+   "body": "### Descripción de la actividad\n\nManual por rol y guía de integración; soporta la meta de aprendizaje de 2 h.\n\n- **Predecesoras:** [ACT-18], [ACT-19]\n- **Semana de inicio:** 15\n- **Semana de fin:** 17\n- **Fechas (Start date / Target date):** 2027-04-30 / 2027-05-11\n- **Roles y dedicación:** DP 50 %, FU 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 4\n- **Más probable (M):** 6\n- **Pesimista (P):** 8\n- **Tiempo Esperado (TE):** 6,00\n- **Desviación Estándar (σ):** 0,67\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 71,83\n- **Fin más temprano (EF):** 77,83\n- **Inicio más tardío (LS):** 88,67\n- **Fin más tardío (LF):** 94,67\n- **Holgura:** 16,83\n\n### ¿Pertenece a la Ruta Crítica?\n\nNo"
+  },
+  {
+   "code": "ACT-27",
+   "title": "[ACT-27] Desplegar en producción y ejecutar pruebas de humo",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "DS",
+   "milestone": "H8 - AuditTrack en producción y cierre",
+   "start": "2027-06-01",
+   "target": "2027-06-04",
+   "body": "### Descripción de la actividad\n\nMigraciones SQL, despliegue, verificación y plan de reversión.\n\n- **Predecesoras:** [ACT-25]\n- **Semana de inicio:** 20\n- **Semana de fin:** 20\n- **Fechas (Start date / Target date):** 2027-06-01 / 2027-06-04\n- **Roles y dedicación:** DS 100 %, AB 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 2\n- **Más probable (M):** 3\n- **Pesimista (P):** 5\n- **Tiempo Esperado (TE):** 3,17\n- **Desviación Estándar (σ):** 0,50\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 91,50\n- **Fin más temprano (EF):** 94,67\n- **Inicio más tardío (LS):** 91,50\n- **Fin más tardío (LF):** 94,67\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-28",
+   "title": "[ACT-28] Ejecutar el piloto y medirlo contra la línea base",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "DP",
+   "milestone": "H8 - AuditTrack en producción y cierre",
+   "start": "2027-06-04",
+   "target": "2027-06-16",
+   "body": "### Descripción de la actividad\n\nAuditoría piloto con usuarios reales; comprobar -30 % de tiempo y -20 % de errores.\n\n- **Predecesoras:** [ACT-04], [ACT-26], [ACT-27]\n- **Semana de inicio:** 20\n- **Semana de fin:** 22\n- **Fechas (Start date / Target date):** 2027-06-04 / 2027-06-16\n- **Roles y dedicación:** DP 75 %, QA 50 %, DS 25 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 5\n- **Más probable (M):** 7\n- **Pesimista (P):** 10\n- **Tiempo Esperado (TE):** 7,17\n- **Desviación Estándar (σ):** 0,83\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 94,67\n- **Fin más temprano (EF):** 101,83\n- **Inicio más tardío (LS):** 94,67\n- **Fin más tardío (LF):** 101,83\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  },
+  {
+   "code": "ACT-29",
+   "title": "[ACT-29] Cerrar y transferir el proyecto",
+   "labels": [
+    "actividad",
+    "ruta-critica"
+   ],
+   "role": "DP",
+   "milestone": "H8 - AuditTrack en producción y cierre",
+   "start": "2027-06-16",
+   "target": "2027-06-18",
+   "body": "### Descripción de la actividad\n\nActa de aceptación, transferencia de código y lecciones aprendidas.\n\n- **Predecesoras:** [ACT-28]\n- **Semana de inicio:** 22\n- **Semana de fin:** 22\n- **Fechas (Start date / Target date):** 2027-06-16 / 2027-06-18\n- **Roles y dedicación:** DP 75 %, AB 50 %\n\n### Análisis PERT (Valores en días)\n\n- **Optimista (O):** 1\n- **Más probable (M):** 2\n- **Pesimista (P):** 3\n- **Tiempo Esperado (TE):** 2,00\n- **Desviación Estándar (σ):** 0,33\n\n### Análisis de Ruta Crítica - CPM (Valores en días)\n\n- **Inicio más temprano (ES):** 101,83\n- **Fin más temprano (EF):** 103,83\n- **Inicio más tardío (LS):** 101,83\n- **Fin más tardío (LF):** 103,83\n- **Holgura:** 0,00\n\n### ¿Pertenece a la Ruta Crítica?\n\nSí"
+  }
+ ]
+}
