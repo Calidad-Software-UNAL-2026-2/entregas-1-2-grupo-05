@@ -29,11 +29,11 @@ API = f"https://api.github.com/repos/{REPO}"
 DATOS = Path(__file__).resolve().parent.parent / "docs" / "entrega-1" / "issues-pasos-5-6.json"
 
 ASIGNADOS = {
-    "DP": "",  # Dirección de proyecto / Product Owner
-    "AB": "",  # Arquitectura y backend
-    "FU": "",  # Frontend y UX
-    "QA": "",  # Aseguramiento de calidad
-    "DS": "",  # DevOps y seguridad
+    "DP": "AbrahaMD1010",  # Dirección de proyecto / Product Owner
+    "AB": "Jolrueda",  # Arquitectura y backend
+    "FU": "ssaldarriagas-crypto",  # Frontend y UX
+    "QA": "saestradac-design",  # Aseguramiento de calidad
+    "DS": "andresaris1",  # DevOps y seguridad
 }
 
 
