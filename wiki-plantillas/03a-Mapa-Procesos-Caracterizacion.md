@@ -200,6 +200,10 @@ código fuente en el servidor de producción y pruebas de humo (smoke tests) pos
 
 ## 4. Diagrama del mapa de procesos
 
-Elabore un diagrama (herramienta libre) que muestre los tres tipos de procesos y su relación entre sí, y arrástrelo directamente a este editor — GitHub lo sube y genera el enlace automáticamente.
+![Mapa de procesos de AuditTrack](https://raw.githubusercontent.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-05/main/docs/entrega-1/img/mapa-procesos.png)
 
-<!-- Arrastra aquí la imagen del mapa de procesos -->
+- **Procesos estratégicos** (arriba): planifican, controlan y aseguran la calidad de todo el proyecto. Gestión de Proyectos incluye la planificación, la gestión de riesgos y el control.
+- **Procesos clave** (centro): transforman las necesidades de auditores, contadores y gerentes en AuditTrack en producción. Siguen un flujo único, que el workflow de GitHub Actions reproduce en `docs/mapa-procesos.md`. Verificación y Pruebas devuelve los defectos a Construcción.
+- **Procesos de apoyo** (abajo): proveen seguridad, entornos y conocimiento a los procesos clave.
+
+El orden y la relación entre los procesos clave se formalizan como modelo de ciclo de vida en [[04c-Modelo-Ciclo-Vida]].
