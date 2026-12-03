@@ -34,6 +34,16 @@ Este documento contiene la caracterización de los procesos clave / misionales d
 - **Recursos:** Desarrolladores Frontend y Backend, IDEs de programación, lenguajes Python y JavaScript, motor SQL.
 
 
+### Proceso: Verificación y Pruebas de Software
+
+- **Tipo:** Clave
+- **Justificación de la selección:** Valida de manera objetiva que AuditTrack no presente más de 1% de errores críticos, cumpla con la velocidad de respuesta (<3s en informes) y sea aceptado por los usuarios mediante pruebas SUS.
+- **Entradas:** Código fuente ejecutable, casos de prueba derivados de requisitos funcionales y no funcionales.
+- **Actividades:** Ejecución de pruebas unitarias, de integración, pruebas de carga/estrés para 10,000 transacciones y sesiones de evaluación de usabilidad SUS con usuarios.
+- **Salidas:** Reportes de pruebas automatizadas, registro de fallos corregidos y matriz de trazabilidad de pruebas.
+- **Recursos:** Ingenieros de Pruebas / QA Testers, frameworks de pruebas (PyTest, Jest) y herramientas de pruebas de carga.
+
+
 ### Proceso: Transición y Despliegue
 
 - **Tipo:** Clave
