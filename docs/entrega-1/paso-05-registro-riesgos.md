@@ -54,7 +54,7 @@ Línea base de riesgos. La fuente viva son los issues con label `riesgo`; este d
 | **Categoría** | Gestión |
 | **Causa** | El modelo verbal exige 99,9 % de actividad y el mapa de procesos también lo cita, pero el RNF-03 registrado declara 90 % mensual. |
 | **Efecto** | Se diseñaría para unas 72 h de caída al mes cuando el cliente espera unas 43 min. Habría incumplimiento contractual y rediseño de infraestructura. |
-| **Responsable** | DP — Dirección de proyecto / Product Owner (`AbrahaMD1010`) |
+| **Responsable** | QA — Aseguramiento de calidad (`saestradac-design`) |
 | **Probabilidad × impacto** | Alta × Alto = **9 (Alto)** |
 | **Estrategia** | Evitar |
 | **Plan de acción** | [Preventivo] Corregir RNF-03 a 99,9 % antes de aprobar la línea base (ACT-05) y verificar cada RNF contra el modelo verbal con una lista de control. <br>[Contingencia] Si se detecta después del diseño, tramitar el cambio y financiarlo con la reserva de contingencia. |
@@ -99,7 +99,7 @@ Línea base de riesgos. La fuente viva son los issues con label `riesgo`; este d
 | **Categoría** | Técnica |
 | **Causa** | RF-21 exige distinguir lo ya guardado de lo no guardado mientras el usuario sigue escribiendo. Además, el Paso 1 dice «al menos 10 segundos», que se lee como mínimo y no como máximo. |
 | **Efecto** | Un usuario retirado sigue operando, o se descartan aportes legítimos. Se incumple el requisito de calidad de la extensión. |
-| **Responsable** | DS — DevOps, seguridad y backend (`andresaris1`) |
+| **Responsable** | FU — Frontend y UX (JavaScript) (`ssaldarriagas-crypto`) |
 | **Probabilidad × impacto** | Media × Medio = **4 (Medio)** |
 | **Estrategia** | Mitigar |
 | **Plan de acción** | [Preventivo] Corregir la redacción a «a lo sumo 10 segundos». Verificar el permiso en el servidor en cada operación y usar el aviso en pantalla solo como complemento. Probar la concurrencia entre guardar y retirar. <br>[Contingencia] Invalidar la sesión completa de esa auditoría y restaurar desde la bitácora. |
@@ -144,7 +144,7 @@ Línea base de riesgos. La fuente viva son los issues con label `riesgo`; este d
 | **Categoría** | Normativa y legal |
 | **Causa** | RNF-14 remite a una «política definida» que no existe. En Colombia los papeles del comerciante se conservan diez años (Ley 962 de 2005, art. 28). |
 | **Efecto** | Costo de almacenamiento subestimado o eliminación de evidencia que debía conservarse. |
-| **Responsable** | DP — Dirección de proyecto / Product Owner (`AbrahaMD1010`) |
+| **Responsable** | QA — Aseguramiento de calidad (`saestradac-design`) |
 | **Probabilidad × impacto** | Media × Medio = **4 (Medio)** |
 | **Estrategia** | Evitar |
 | **Plan de acción** | [Preventivo] Definir en ACT-03 el plazo de conservación y quién responde por los datos al terminar el contrato. <br>[Contingencia] Suspender todo borrado y entregar al cliente una exportación verificable. |
@@ -174,7 +174,7 @@ Línea base de riesgos. La fuente viva son los issues con label `riesgo`; este d
 | **Categoría** | Usuario y adopción |
 | **Causa** | El proyecto inicia en enero. En el primer trimestre se preparan estados financieros y asambleas ordinarias, y luego llega la temporada de renta: auditores y contadores están en su pico de trabajo. |
 | **Efecto** | Talleres de requisitos (ACT-03) y línea base manual (ACT-04) sin participantes. ACT-03 está en la ruta crítica. |
-| **Responsable** | DP — Dirección de proyecto / Product Owner (`AbrahaMD1010`) |
+| **Responsable** | FU — Frontend y UX (JavaScript) (`ssaldarriagas-crypto`) |
 | **Probabilidad × impacto** | Alta × Medio = **6 (Alto)** |
 | **Estrategia** | Mitigar |
 | **Plan de acción** | [Preventivo] Pactar la agenda antes del inicio, hacer talleres de máximo 90 min y designar un suplente por rol. Validar por escrito lo que no requiera reunión. <br>[Contingencia] Trabajar con contadores externos asesores y ratificar luego con el cliente. |
@@ -294,7 +294,7 @@ Línea base de riesgos. La fuente viva son los issues con label `riesgo`; este d
 | **Categoría** | Normativa y legal |
 | **Causa** | Las normas de información financiera, de aseguramiento y tributarias pueden cambiar en el periodo, por ejemplo en criterios o formatos. |
 | **Efecto** | Reglas de análisis o formatos desactualizados al desplegar. |
-| **Responsable** | DP — Dirección de proyecto / Product Owner (`AbrahaMD1010`) |
+| **Responsable** | QA — Aseguramiento de calidad (`saestradac-design`) |
 | **Probabilidad × impacto** | Baja × Medio = **2 (Bajo)** |
 | **Estrategia** | Aceptar |
 | **Plan de acción** | [Contingencia] Mantener las reglas como configuración (RF-26) y no como código. Al publicarse un cambio, evaluar el impacto con el asesor contable y tramitarlo como cambio de alcance. |
@@ -309,7 +309,7 @@ Línea base de riesgos. La fuente viva son los issues con label `riesgo`; este d
 | **Categoría** | Técnica |
 | **Causa** | RNF-07 exige soportar «el volumen objetivo acordado», pero ese volumen no está acordado. |
 | **Efecto** | El requisito no es verificable. Puede haber sobrecosto por sobredimensionar o degradación por quedarse corto. |
-| **Responsable** | DP — Dirección de proyecto / Product Owner (`AbrahaMD1010`) |
+| **Responsable** | AB — Arquitectura y backend (Python/SQL) (`Jolrueda`) |
 | **Probabilidad × impacto** | Media × Medio = **4 (Medio)** |
 | **Estrategia** | Evitar |
 | **Plan de acción** | [Preventivo] Acordar en ACT-03 usuarios concurrentes, auditorías activas y transacciones por empresa, y reescribir la métrica de RNF-07. <br>[Contingencia] Adoptar por defecto un múltiplo de 10 sobre RNF-01 como volumen de prueba en ACT-22. |

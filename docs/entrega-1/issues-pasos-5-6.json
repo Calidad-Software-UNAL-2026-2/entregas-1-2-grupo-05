@@ -78,9 +78,9 @@
    "labels": [
     "riesgo"
    ],
-   "role": "DP",
+   "role": "QA",
    "milestone": null,
-   "body": "### Causa (El origen)\n\nEl modelo verbal exige 99,9 % de actividad y el mapa de procesos también lo cita, pero el RNF-03 registrado declara 90 % mensual.\n\n### Efecto (El impacto en el proyecto)\n\nSe diseñaría para unas 72 h de caída al mes cuando el cliente espera unas 43 min. Habría incumplimiento contractual y rediseño de infraestructura.\n\nVínculos: RNF-03, N-7, ACT-05, ACT-10.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Corregir RNF-03 a 99,9 % antes de aprobar la línea base (ACT-05) y verificar cada RNF contra el modelo verbal con una lista de control.\n\n[Contingencia] Si se detecta después del diseño, tramitar el cambio y financiarlo con la reserva de contingencia.\n\nExposición: 9 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Gestión. Disparador: Cualquier RNF con umbral distinto al del modelo verbal.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+   "body": "### Causa (El origen)\n\nEl modelo verbal exige 99,9 % de actividad y el mapa de procesos también lo cita, pero el RNF-03 registrado declara 90 % mensual.\n\n### Efecto (El impacto en el proyecto)\n\nSe diseñaría para unas 72 h de caída al mes cuando el cliente espera unas 43 min. Habría incumplimiento contractual y rediseño de infraestructura.\n\nVínculos: RNF-03, N-7, ACT-05, ACT-10.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nAlto\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Corregir RNF-03 a 99,9 % antes de aprobar la línea base (ACT-05) y verificar cada RNF contra el modelo verbal con una lista de control.\n\n[Contingencia] Si se detecta después del diseño, tramitar el cambio y financiarlo con la reserva de contingencia.\n\nExposición: 9 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Gestión. Disparador: Cualquier RNF con umbral distinto al del modelo verbal.\nRol responsable: QA — Aseguramiento de calidad."
   },
   {
    "code": "RSG-05",
@@ -108,9 +108,9 @@
    "labels": [
     "riesgo"
    ],
-   "role": "DS",
+   "role": "FU",
    "milestone": null,
-   "body": "### Causa (El origen)\n\nRF-21 exige distinguir lo ya guardado de lo no guardado mientras el usuario sigue escribiendo. Además, el Paso 1 dice «al menos 10 segundos», que se lee como mínimo y no como máximo.\n\n### Efecto (El impacto en el proyecto)\n\nUn usuario retirado sigue operando, o se descartan aportes legítimos. Se incumple el requisito de calidad de la extensión.\n\nVínculos: RF-20, RF-21, ACT-13, ACT-23.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Corregir la redacción a «a lo sumo 10 segundos». Verificar el permiso en el servidor en cada operación y usar el aviso en pantalla solo como complemento. Probar la concurrencia entre guardar y retirar.\n\n[Contingencia] Invalidar la sesión completa de esa auditoría y restaurar desde la bitácora.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Técnica. Disparador: El percentil 95 del bloqueo supera 8 s.\nRol responsable: DS — DevOps, seguridad y backend."
+   "body": "### Causa (El origen)\n\nRF-21 exige distinguir lo ya guardado de lo no guardado mientras el usuario sigue escribiendo. Además, el Paso 1 dice «al menos 10 segundos», que se lee como mínimo y no como máximo.\n\n### Efecto (El impacto en el proyecto)\n\nUn usuario retirado sigue operando, o se descartan aportes legítimos. Se incumple el requisito de calidad de la extensión.\n\nVínculos: RF-20, RF-21, ACT-13, ACT-23.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Corregir la redacción a «a lo sumo 10 segundos». Verificar el permiso en el servidor en cada operación y usar el aviso en pantalla solo como complemento. Probar la concurrencia entre guardar y retirar.\n\n[Contingencia] Invalidar la sesión completa de esa auditoría y restaurar desde la bitácora.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Técnica. Disparador: El percentil 95 del bloqueo supera 8 s.\nRol responsable: FU — Frontend y UX (JavaScript)."
   },
   {
    "code": "RSG-08",
@@ -138,9 +138,9 @@
    "labels": [
     "riesgo"
    ],
-   "role": "DP",
+   "role": "QA",
    "milestone": null,
-   "body": "### Causa (El origen)\n\nRNF-14 remite a una «política definida» que no existe. En Colombia los papeles del comerciante se conservan diez años (Ley 962 de 2005, art. 28).\n\n### Efecto (El impacto en el proyecto)\n\nCosto de almacenamiento subestimado o eliminación de evidencia que debía conservarse.\n\nVínculos: RNF-14, N-3, ACT-03.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Definir en ACT-03 el plazo de conservación y quién responde por los datos al terminar el contrato.\n\n[Contingencia] Suspender todo borrado y entregar al cliente una exportación verificable.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Normativa y legal. Disparador: ACT-05 llega sin plazo de conservación aprobado.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+   "body": "### Causa (El origen)\n\nRNF-14 remite a una «política definida» que no existe. En Colombia los papeles del comerciante se conservan diez años (Ley 962 de 2005, art. 28).\n\n### Efecto (El impacto en el proyecto)\n\nCosto de almacenamiento subestimado o eliminación de evidencia que debía conservarse.\n\nVínculos: RNF-14, N-3, ACT-03.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Definir en ACT-03 el plazo de conservación y quién responde por los datos al terminar el contrato.\n\n[Contingencia] Suspender todo borrado y entregar al cliente una exportación verificable.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Normativa y legal. Disparador: ACT-05 llega sin plazo de conservación aprobado.\nRol responsable: QA — Aseguramiento de calidad."
   },
   {
    "code": "RSG-11",
@@ -158,9 +158,9 @@
    "labels": [
     "riesgo"
    ],
-   "role": "DP",
+   "role": "FU",
    "milestone": null,
-   "body": "### Causa (El origen)\n\nEl proyecto inicia en enero. En el primer trimestre se preparan estados financieros y asambleas ordinarias, y luego llega la temporada de renta: auditores y contadores están en su pico de trabajo.\n\n### Efecto (El impacto en el proyecto)\n\nTalleres de requisitos (ACT-03) y línea base manual (ACT-04) sin participantes. ACT-03 está en la ruta crítica.\n\nVínculos: ACT-03, ACT-04, ACT-24, ACT-28.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Pactar la agenda antes del inicio, hacer talleres de máximo 90 min y designar un suplente por rol. Validar por escrito lo que no requiera reunión.\n\n[Contingencia] Trabajar con contadores externos asesores y ratificar luego con el cliente.\n\nExposición: 6 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Usuario y adopción. Disparador: Dos talleres aplazados en la misma semana.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+   "body": "### Causa (El origen)\n\nEl proyecto inicia en enero. En el primer trimestre se preparan estados financieros y asambleas ordinarias, y luego llega la temporada de renta: auditores y contadores están en su pico de trabajo.\n\n### Efecto (El impacto en el proyecto)\n\nTalleres de requisitos (ACT-03) y línea base manual (ACT-04) sin participantes. ACT-03 está en la ruta crítica.\n\nVínculos: ACT-03, ACT-04, ACT-24, ACT-28.\n\n### Probabilidad de ocurrencia\n\nAlta\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nMitigar (Reducir probabilidad o impacto preventivamente)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Pactar la agenda antes del inicio, hacer talleres de máximo 90 min y designar un suplente por rol. Validar por escrito lo que no requiera reunión.\n\n[Contingencia] Trabajar con contadores externos asesores y ratificar luego con el cliente.\n\nExposición: 6 (Alto). Residual esperado: 2 (Bajo).\nCategoría: Usuario y adopción. Disparador: Dos talleres aplazados en la misma semana.\nRol responsable: FU — Frontend y UX (JavaScript)."
   },
   {
    "code": "RSG-13",
@@ -238,9 +238,9 @@
    "labels": [
     "riesgo"
    ],
-   "role": "DP",
+   "role": "QA",
    "milestone": null,
-   "body": "### Causa (El origen)\n\nLas normas de información financiera, de aseguramiento y tributarias pueden cambiar en el periodo, por ejemplo en criterios o formatos.\n\n### Efecto (El impacto en el proyecto)\n\nReglas de análisis o formatos desactualizados al desplegar.\n\nVínculos: RF-22, RF-26, N-2.\n\n### Probabilidad de ocurrencia\n\nBaja\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nAceptar (Asumir la consecuencia y tener plan de contingencia)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Contingencia] Mantener las reglas como configuración (RF-26) y no como código. Al publicarse un cambio, evaluar el impacto con el asesor contable y tramitarlo como cambio de alcance.\n\nExposición: 2 (Bajo). Residual esperado: 1 (Bajo).\nCategoría: Normativa y legal. Disparador: Publicación de una norma que afecte un criterio configurado.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+   "body": "### Causa (El origen)\n\nLas normas de información financiera, de aseguramiento y tributarias pueden cambiar en el periodo, por ejemplo en criterios o formatos.\n\n### Efecto (El impacto en el proyecto)\n\nReglas de análisis o formatos desactualizados al desplegar.\n\nVínculos: RF-22, RF-26, N-2.\n\n### Probabilidad de ocurrencia\n\nBaja\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nAceptar (Asumir la consecuencia y tener plan de contingencia)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Contingencia] Mantener las reglas como configuración (RF-26) y no como código. Al publicarse un cambio, evaluar el impacto con el asesor contable y tramitarlo como cambio de alcance.\n\nExposición: 2 (Bajo). Residual esperado: 1 (Bajo).\nCategoría: Normativa y legal. Disparador: Publicación de una norma que afecte un criterio configurado.\nRol responsable: QA — Aseguramiento de calidad."
   },
   {
    "code": "RSG-21",
@@ -248,9 +248,9 @@
    "labels": [
     "riesgo"
    ],
-   "role": "DP",
+   "role": "AB",
    "milestone": null,
-   "body": "### Causa (El origen)\n\nRNF-07 exige soportar «el volumen objetivo acordado», pero ese volumen no está acordado.\n\n### Efecto (El impacto en el proyecto)\n\nEl requisito no es verificable. Puede haber sobrecosto por sobredimensionar o degradación por quedarse corto.\n\nVínculos: RNF-07, ACT-03, ACT-22.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Acordar en ACT-03 usuarios concurrentes, auditorías activas y transacciones por empresa, y reescribir la métrica de RNF-07.\n\n[Contingencia] Adoptar por defecto un múltiplo de 10 sobre RNF-01 como volumen de prueba en ACT-22.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Técnica. Disparador: ACT-05 llega sin cifra aprobada para RNF-07.\nRol responsable: DP — Dirección de proyecto / Product Owner."
+   "body": "### Causa (El origen)\n\nRNF-07 exige soportar «el volumen objetivo acordado», pero ese volumen no está acordado.\n\n### Efecto (El impacto en el proyecto)\n\nEl requisito no es verificable. Puede haber sobrecosto por sobredimensionar o degradación por quedarse corto.\n\nVínculos: RNF-07, ACT-03, ACT-22.\n\n### Probabilidad de ocurrencia\n\nMedia\n\n### Impacto (Severidad)\n\nMedio\n\n### Estrategia de respuesta\n\nEvitar (Cambiar el plan para eliminar la amenaza)\n\n### Plan de acción (Preventivo o de Contingencia)\n\n[Preventivo] Acordar en ACT-03 usuarios concurrentes, auditorías activas y transacciones por empresa, y reescribir la métrica de RNF-07.\n\n[Contingencia] Adoptar por defecto un múltiplo de 10 sobre RNF-01 como volumen de prueba en ACT-22.\n\nExposición: 4 (Medio). Residual esperado: 2 (Bajo).\nCategoría: Técnica. Disparador: ACT-05 llega sin cifra aprobada para RNF-07.\nRol responsable: AB — Arquitectura y backend (Python/SQL)."
   },
   {
    "code": "RSG-22",
