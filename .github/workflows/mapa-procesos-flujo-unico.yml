@@ -37,7 +37,7 @@ jobs:
       - name: Subir artefacto
         uses: actions/upload-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-1-requisitos
           path: docs/mapa-procesos.md
 
   proceso-diseno:
@@ -47,7 +47,7 @@ jobs:
       - name: Descargar artefacto
         uses: actions/download-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-1-requisitos
           path: docs/
 
       - name: Agregar Proceso 2 (Diseño)
@@ -68,7 +68,7 @@ jobs:
       - name: Subir artefacto actualizado
         uses: actions/upload-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-2-diseno
           path: docs/mapa-procesos.md
 
   proceso-desarrollo:
@@ -78,7 +78,7 @@ jobs:
       - name: Descargar artefacto
         uses: actions/download-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-2-diseno
           path: docs/
 
       - name: Agregar Proceso 3 (Construcción)
@@ -99,7 +99,7 @@ jobs:
       - name: Subir artefacto actualizado
         uses: actions/upload-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-3-desarrollo
           path: docs/mapa-procesos.md
 
   proceso-pruebas:
@@ -109,7 +109,7 @@ jobs:
       - name: Descargar artefacto
         uses: actions/download-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-3-desarrollo
           path: docs/
 
       - name: Agregar Proceso 4 (Pruebas)
@@ -130,7 +130,7 @@ jobs:
       - name: Subir artefacto actualizado
         uses: actions/upload-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-4-pruebas
           path: docs/mapa-procesos.md
 
   proceso-despliegue-y-commit:
@@ -143,7 +143,7 @@ jobs:
       - name: Descargar artefacto final
         uses: actions/download-artifact@v4
         with:
-          name: mapa-procesos-doc
+          name: mapa-procesos-4-pruebas
           path: docs/
 
       - name: Agregar Proceso 5 (Transición)
