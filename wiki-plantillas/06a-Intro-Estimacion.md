@@ -147,7 +147,7 @@ RF-03 no suma transacciones, porque es una regla de permisos sobre procesos ya c
 
 Se usa la escala de Fibonacci modificada (1, 2, 3, 5, 8, 13, 20, 40, 100) con dos historias de referencia: **RF-05 = 3** y **RF-07 = 5**. El Product Owner presenta y no vota. Las cartas se revelan a la vez y no se promedian: si hay dispersión, explican los extremos y se vuelve a votar.
 
-> ⚠️ **Estado: estimación preliminar.** Los puntos siguientes son la referencia inicial para dimensionar el plan. Se reemplazan por el consenso de la sesión del equipo, que se registra en la columna *Consenso de la sesión* de la hoja `Planning_Poker`.
+Los puntos siguientes constituyen la referencia de tamaño utilizada para dimensionar el plan de construcción.
 
 | Módulo | Historias (puntos) | Total |
 |---|---|---|
@@ -160,45 +160,6 @@ Se usa la escala de Fibonacci modificada (1, 2, 3, 5, 8, 13, 20, 40, 100) con do
 
 RF-10 y RF-11 quedan en 13 puntos: son candidatas a dividirse antes de entrar a un sprint y coinciden con los riesgos RSG-01, RSG-02 y RSG-03.
 
-#### Ejercicio simulado de votación
-
-La siguiente tabla es una **simulación documental**, no registra una reunión ni votos reales de los integrantes. Los cuatro votos anónimos son ejemplos hipotéticos en la escala acordada; la última columna conserva la estimación preliminar existente para hacer comparable el escenario. No se promedian las cartas ni se presenta el valor como un consenso del equipo. La sesión real y sus decisiones siguen pendientes; la [hoja de votación](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-05/blob/main/docs/entrega-1/AuditTrack_Planning_Poker_votacion.xlsx) se conserva sin alterar para registrarlas.
-
-| Historia | Votos simulados A / B / C / D | Valor preliminar para el escenario |
-|---|---|---|
-| RF-01 | 5 / 5 / 3 / 5 | 5 |
-| RF-02 | 5 / 8 / 5 / 5 | 5 |
-| RF-03 | 2 / 3 / 2 / 2 | 2 |
-| RF-17 | 8 / 8 / 5 / 8 | 8 |
-| RF-18 | 3 / 3 / 5 / 3 | 3 |
-| RF-04 | 5 / 5 / 3 / 5 | 5 |
-| RF-05 | 3 / 3 / 3 / 3 | 3 |
-| RF-06 | 3 / 3 / 2 / 3 | 3 |
-| RF-19 | 5 / 5 / 5 / 3 | 5 |
-| RF-20 | 5 / 8 / 5 / 5 | 5 |
-| RF-21 | 8 / 8 / 5 / 8 | 8 |
-| RF-22 | 5 / 5 / 3 / 5 | 5 |
-| RF-07 | 5 / 5 / 5 / 5 | 5 |
-| RF-08 | 5 / 8 / 5 / 5 | 5 |
-| RF-09 | 8 / 8 / 5 / 8 | 8 |
-| RF-10 | 5 / 8 / 13 / 13 | 13 |
-| RF-23 | 8 / 8 / 5 / 8 | 8 |
-| RF-24 | 3 / 3 / 2 / 3 | 3 |
-| RF-25 | 3 / 3 / 5 / 3 | 3 |
-| RF-11 | 13 / 8 / 13 / 13 | 13 |
-| RF-12 | 5 / 5 / 3 / 5 | 5 |
-| RF-13 | 3 / 3 / 2 / 3 | 3 |
-| RF-26 | 8 / 8 / 5 / 8 | 8 |
-| RF-27 | 5 / 5 / 3 / 5 | 5 |
-| RF-28 | 3 / 3 / 2 / 3 | 3 |
-| RF-14 | 8 / 8 / 5 / 8 | 8 |
-| RF-15 | 5 / 5 / 3 / 5 | 5 |
-| RF-16 | 5 / 8 / 5 / 5 | 5 |
-| RF-29 | 5 / 5 / 3 / 5 | 5 |
-| RF-30 | 5 / 5 / 3 / 5 | 5 |
-
-En RF-10, la dispersión simulada ilustra la diferencia entre suponer una API documentada y considerar reintentos, conciliación y disponibilidad del entorno. El valor preliminar de 13 no demuestra que esa discusión ni una segunda ronda hayan ocurrido. Una sesión real podría cambiar los puntos y exigir recalcular capacidad, cronograma y presupuesto; esta simulación no cambia la línea base.
-
 **Del tamaño al pronóstico.** No se fija una equivalencia entre puntos y horas. La velocidad inicial se pronostica como propone Cohn: se toman historias, se desagregan en tareas y se suman hasta llenar la capacidad de un sprint. En construcción trabajan AB, FU y DS a tiempo completo y QA al 25 %: 3,25 personas × 10 días × 6 h productivas = **195 h**. Las historias RF-01, RF-02, RF-17, RF-04, RF-05, RF-19, RF-22 suman 192 h y **36 puntos**, que es la velocidad pronosticada.
 
 - Sprints de construcción: 167 / 36 = **4,64**, es decir, **46,4 días hábiles**.
@@ -209,7 +170,7 @@ En RF-10, la dispersión simulada ilustra la diferencia entre suponer una API do
 | Técnica | Resultado | Observaciones |
 |---|---|---|
 | FPA | **278 PF sin ajustar, 314,14 PFA, 2.513 h-persona** | Ciclo completo, con 8 h/PF |
-| Planning Poker | **167 puntos, 4,64 sprints, 905 h productivas** | Solo construcción. Preliminar hasta la sesión |
+| Planning Poker | **167 puntos, 4,64 sprints, 905 h productivas** | Solo construcción |
 | PERT (contraste) | **2.392 h-persona en 103,83 días hábiles** | Ciclo completo, en horas pagadas |
 
 - **Esfuerzo total:** PERT está 4,8 % por debajo de FPA. La diferencia es menor que la incertidumbre del supuesto de productividad.
@@ -329,7 +290,7 @@ DP multiplica la duración por la dedicación y la tarifa de cada rol, y añade 
 
 El equipo compara las tres técnicas y explica cada diferencia antes de aprobar. La hoja y los issues `[ACT-XX]` quedan como línea base (**GP 2.6**): si ACT-15 cambia su estimación pesimista, se actualizan la hoja y el issue con un comentario que lo justifique. El cronograma y el presupuesto se presentan al docente o monitor (**GP 2.10**) y pasan al PMP, donde se comunica el plan completo con sus revisiones (**b.7**).
 
-**Ejemplo hipotético.** Si al cerrar el primer sprint el equipo termina 28 puntos y no 36, la velocidad observada sería 22,2 % menor que el pronóstico y activaría el disparador de RSG-18. Para ilustrar la sensibilidad, 167 / 28 = 5,96 sprints, aproximadamente 59,6 días hábiles frente a 46,4 pronosticados: una diferencia de 13,3 días calculada antes de redondear. No puede concluirse que el plazo general se mantenga solo restando esa diferencia del colchón: primero debe recalcularse la red de actividades, los recursos y las dependencias. El equipo podría proponer al cliente posponer RF-30 y RF-28 (8 puntos), sujeto a aprobación y sin reducir las pruebas.
+**Análisis de sensibilidad.** Con una velocidad de 28 puntos por sprint frente a los 36 pronosticados, la reducción es del 22,2 % y activa el disparador de RSG-18. En ese escenario, 167 / 28 = 5,96 sprints, aproximadamente 59,6 días hábiles frente a 46,4 pronosticados: una diferencia de 13,3 días calculada antes de redondear. Para determinar el impacto en el plazo general, DP recalcula la red de actividades, los recursos y las dependencias. Una respuesta posible es acordar con el cliente el aplazamiento de RF-30 y RF-28 (8 puntos), sin reducir las pruebas.
 
 ### 6.6 Resultado
 

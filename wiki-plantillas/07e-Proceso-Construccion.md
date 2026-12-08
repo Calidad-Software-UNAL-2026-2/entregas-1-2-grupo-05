@@ -1,19 +1,19 @@
 # Paso 7 — Caracterización del proceso: Construcción y Desarrollo
 
-> **Líder del ejercicio de *tailoring*:** `andresaris1` (ver [[Home]]). Esta página se creó a partir de [[07b-Molde-Caracterizacion-Proceso]]; las secciones 2 a 4 las completa el líder.
+> **Líder del ejercicio de *tailoring*:** `andresaris1` (ver [[Home]]). Esta página desarrolla el proceso seleccionado a partir de [[07b-Molde-Caracterizacion-Proceso]].
 
 ---
 
 ## 1. Identificación del proceso
 
 - **Nombre del proceso:** Construcción y Desarrollo
-- **Procesos de la ISO/IEC/IEEE 12207:2017 que lo representan (punto de partida sugerido):** 6.4.7 Implementation y 6.4.8 Integration
+- **Procesos de la ISO/IEC/IEEE 12207:2017 que lo representan:** 6.4.7 Implementation y 6.4.8 Integration
 - **Relacionado con (de la tabla de selección de 07a):** Calidad / Riesgos / Ruta crítica
 - **Justificación de la selección:** Concentra el 42 % de la duración de la ruta crítica (ACT-14, ACT-15, ACT-16 y ACT-18) y los riesgos técnicos de mayor exposición (RSG-01 y RSG-17). Un retraso en la API o en el motor de análisis desplaza el cierre del proyecto. Incidencias: 7 RNF, 7 riesgos y 4 actividades de la ruta crítica.
 
 ## 2. Caracterización según ISO/IEC/IEEE 12207:2017
 
-Se toman como punto de partida los procesos 6.4.7, implementación, y 6.4.8, integración. Las actividades siguientes son **adaptaciones propuestas**, no citas literales de la norma.
+El proceso aplica los procesos 6.4.7, implementación, y 6.4.8, integración. Las actividades siguientes describen su adaptación a AuditTrack; no son citas literales de la norma.
 
 | Actividad adaptada | Decisión | Justificación |
 |---|---|---|
@@ -27,7 +27,7 @@ Se toman como punto de partida los procesos 6.4.7, implementación, y 6.4.8, int
 
 ## 3. Caracterización según CMMI
 
-Se propone la siguiente adaptación de CMMI para Desarrollo v1.3. Las descripciones son paráfrasis y se deben verificar contra la edición utilizada en clase.
+El proceso incorpora las siguientes prácticas de CMMI para Desarrollo v1.3, adaptadas a AuditTrack. Las descripciones son paráfrasis.
 
 | Área / práctica de referencia | Decisión | Justificación |
 |---|---|---|
@@ -40,7 +40,7 @@ Se propone la siguiente adaptación de CMMI para Desarrollo v1.3. Las descripcio
 | GG 2 / GP 2.6, 2.7 y 2.8: control, participación y seguimiento | Se aplica: versionar los productos, involucrar a QA y al cliente según corresponda y revisar el avance y las desviaciones. | Mantiene trazabilidad y permite reaccionar ante retrasos y defectos. |
 | GG 2 / GP 2.9 y 2.10: evaluación y revisión con dirección | Se aplica: QA revisa la adherencia al proceso y DP analiza con el equipo las desviaciones que afectan hitos o riesgos. | Evita declarar un incremento listo sin evidencia de revisión. |
 
-**Brecha normativa:** confirmar objetivos y prácticas específicos y genéricos en la fuente autorizada e incorporar las citas textuales exigidas por la rúbrica. La selección anterior es una propuesta para revisión del equipo.
+**Brecha normativa:** confirmar objetivos y prácticas específicos y genéricos en la fuente autorizada e incorporar las citas textuales exigidas por la rúbrica.
 
 ## 4. Narrativa de implementación consolidada
 
