@@ -160,6 +160,45 @@ Se usa la escala de Fibonacci modificada (1, 2, 3, 5, 8, 13, 20, 40, 100) con do
 
 RF-10 y RF-11 quedan en 13 puntos: son candidatas a dividirse antes de entrar a un sprint y coinciden con los riesgos RSG-01, RSG-02 y RSG-03.
 
+#### Ejercicio simulado de votación
+
+La siguiente tabla es una **simulación documental**, no registra una reunión ni votos reales de los integrantes. Los cuatro votos anónimos son ejemplos hipotéticos en la escala acordada; la última columna conserva la estimación preliminar existente para hacer comparable el escenario. No se promedian las cartas ni se presenta el valor como un consenso del equipo. La sesión real y sus decisiones siguen pendientes; la [hoja de votación](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-05/blob/main/docs/entrega-1/AuditTrack_Planning_Poker_votacion.xlsx) se conserva sin alterar para registrarlas.
+
+| Historia | Votos simulados A / B / C / D | Valor preliminar para el escenario |
+|---|---|---|
+| RF-01 | 5 / 5 / 3 / 5 | 5 |
+| RF-02 | 5 / 8 / 5 / 5 | 5 |
+| RF-03 | 2 / 3 / 2 / 2 | 2 |
+| RF-17 | 8 / 8 / 5 / 8 | 8 |
+| RF-18 | 3 / 3 / 5 / 3 | 3 |
+| RF-04 | 5 / 5 / 3 / 5 | 5 |
+| RF-05 | 3 / 3 / 3 / 3 | 3 |
+| RF-06 | 3 / 3 / 2 / 3 | 3 |
+| RF-19 | 5 / 5 / 5 / 3 | 5 |
+| RF-20 | 5 / 8 / 5 / 5 | 5 |
+| RF-21 | 8 / 8 / 5 / 8 | 8 |
+| RF-22 | 5 / 5 / 3 / 5 | 5 |
+| RF-07 | 5 / 5 / 5 / 5 | 5 |
+| RF-08 | 5 / 8 / 5 / 5 | 5 |
+| RF-09 | 8 / 8 / 5 / 8 | 8 |
+| RF-10 | 5 / 8 / 13 / 13 | 13 |
+| RF-23 | 8 / 8 / 5 / 8 | 8 |
+| RF-24 | 3 / 3 / 2 / 3 | 3 |
+| RF-25 | 3 / 3 / 5 / 3 | 3 |
+| RF-11 | 13 / 8 / 13 / 13 | 13 |
+| RF-12 | 5 / 5 / 3 / 5 | 5 |
+| RF-13 | 3 / 3 / 2 / 3 | 3 |
+| RF-26 | 8 / 8 / 5 / 8 | 8 |
+| RF-27 | 5 / 5 / 3 / 5 | 5 |
+| RF-28 | 3 / 3 / 2 / 3 | 3 |
+| RF-14 | 8 / 8 / 5 / 8 | 8 |
+| RF-15 | 5 / 5 / 3 / 5 | 5 |
+| RF-16 | 5 / 8 / 5 / 5 | 5 |
+| RF-29 | 5 / 5 / 3 / 5 | 5 |
+| RF-30 | 5 / 5 / 3 / 5 | 5 |
+
+En RF-10, la dispersión simulada ilustra la diferencia entre suponer una API documentada y considerar reintentos, conciliación y disponibilidad del entorno. El valor preliminar de 13 no demuestra que esa discusión ni una segunda ronda hayan ocurrido. Una sesión real podría cambiar los puntos y exigir recalcular capacidad, cronograma y presupuesto; esta simulación no cambia la línea base.
+
 **Del tamaño al pronóstico.** No se fija una equivalencia entre puntos y horas. La velocidad inicial se pronostica como propone Cohn: se toman historias, se desagregan en tareas y se suman hasta llenar la capacidad de un sprint. En construcción trabajan AB, FU y DS a tiempo completo y QA al 25 %: 3,25 personas × 10 días × 6 h productivas = **195 h**. Las historias RF-01, RF-02, RF-17, RF-04, RF-05, RF-19, RF-22 suman 192 h y **36 puntos**, que es la velocidad pronosticada.
 
 - Sprints de construcción: 167 / 36 = **4,64**, es decir, **46,4 días hábiles**.
@@ -253,7 +292,7 @@ TE = (O + 4M + P) / 6 y σ = (P − O) / 6. Las actividades con ★ pertenecen a
 | Varianza y desviación estándar de la ruta crítica | 13,97 y 3,74 días |
 | P80 / P95 | 107,0 / 110,0 días hábiles |
 | Colchón hasta el límite de seis meses | **19,17 días hábiles** |
-| Probabilidad de terminar en el plazo | Mayor que 99,9 % según PERT. Es optimista: no incluye los riesgos discretos del Paso 5, para los que existe el colchón |
+| Probabilidad de terminar en el plazo | La aproximación PERT de una sola ruta resulta superior al 99,9 %, pero no debe interpretarse como una probabilidad confiable de compromiso: omite riesgos discretos y posibles cambios de ruta crítica |
 | Actividades casi críticas (holgura de 1,5 días o menos) | ACT-10, ACT-11, ACT-12, ACT-19, ACT-22, ACT-23 |
 
 **Lectura de la ruta crítica.** Pasa por la prueba técnica, la importación, la API contable y el motor de análisis (ACT-09, ACT-14, ACT-15 y ACT-16), es decir, por la integridad del dato financiero. La cadena de usuarios y auditorías (ACT-10, ACT-11 y ACT-12) está a solo 1,33 días de volverse crítica. ACT-04 tiene mucha holgura numérica, pero no debe aplazarse: si el cliente ya usa AuditTrack, el proceso manual deja de existir y no se puede medir (RSG-11).
@@ -290,7 +329,7 @@ DP multiplica la duración por la dedicación y la tarifa de cada rol, y añade 
 
 El equipo compara las tres técnicas y explica cada diferencia antes de aprobar. La hoja y los issues `[ACT-XX]` quedan como línea base (**GP 2.6**): si ACT-15 cambia su estimación pesimista, se actualizan la hoja y el issue con un comentario que lo justifique. El cronograma y el presupuesto se presentan al docente o monitor (**GP 2.10**) y pasan al PMP, donde se comunica el plan completo con sus revisiones (**b.7**).
 
-**Ejemplo completo.** Al cerrar el primer sprint, el equipo termina 28 puntos y no 36. La velocidad observada es 22 % menor que el pronóstico y activa el disparador de RSG-18. DP recalcula: 167 / 28 = 5,96 sprints, unos 60 días, 15,8 más que lo planeado para construcción. Como el colchón es de 19,17 días, el plazo se mantiene, pero casi todo el colchón queda consumido. El equipo propone al cliente posponer RF-30 y RF-28 (8 puntos) y conserva completas las pruebas.
+**Ejemplo hipotético.** Si al cerrar el primer sprint el equipo termina 28 puntos y no 36, la velocidad observada sería 22,2 % menor que el pronóstico y activaría el disparador de RSG-18. Para ilustrar la sensibilidad, 167 / 28 = 5,96 sprints, aproximadamente 59,6 días hábiles frente a 46,4 pronosticados: una diferencia de 13,3 días calculada antes de redondear. No puede concluirse que el plazo general se mantenga solo restando esa diferencia del colchón: primero debe recalcularse la red de actividades, los recursos y las dependencias. El equipo podría proponer al cliente posponer RF-30 y RF-28 (8 puntos), sujeto a aprobación y sin reducir las pruebas.
 
 ### 6.6 Resultado
 

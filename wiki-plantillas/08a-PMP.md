@@ -121,7 +121,7 @@ El proyecto entrega los cinco módulos funcionales (MOD-01 a MOD-05) más los re
 
 Duración esperada: 103,83 días hábiles (P95 = 110), con 19 días de colchón frente al límite.
 
-**Pagos (propuesta):** 15 % a la firma, 20 % en H3, 25 % en H6, 25 % en H7 y 15 % con el acta de aceptación en H8. **Brecha:** las condiciones definitivas se fijan en el contrato ([[08b-Contrato]]), aún no redactado.
+**Pagos (propuesta):** 15 % a la firma, 20 % en H3, 25 % en H6, 25 % en H7 y 15 % con el acta de aceptación en H8. El borrador de [[08b-Contrato]] conserva estos porcentajes; sus condiciones definitivas requieren revisión y aprobación de las partes.
 
 ### 1.2 Evolución del plan
 
@@ -217,7 +217,7 @@ El equipo trabaja en remoto; no se requieren oficinas. La seguridad física se r
 | Extensión (RF-20, RF-21) | Bloqueo en 10 s o menos en el 100 % de los casos | Prueba de acceso por rol |
 | Metas de negocio | -30 % de tiempo y -20 % de errores | Piloto frente a línea base (ACT-28) |
 
-El cliente y la consultora firman el acta de aceptación al cerrar H8. **Brecha:** el formato del acta y el procedimiento ante un rechazo se fijan en el contrato.
+El cliente y la consultora firman el acta de aceptación al cerrar H8. El borrador de contrato propone el contenido del acta y un procedimiento de rechazo, pendientes de aprobación. La disponibilidad mensual requiere observación durante un mes completo; debe acordarse cómo demostrarla sin asumir que un piloto más corto basta.
 
 ### 4.6 Organización del proyecto
 
@@ -462,9 +462,9 @@ Verificación y Pruebas es uno de los tres procesos críticos seleccionados en [
 
 | Sección | Brecha | Cuándo se cierra |
 |---|---|---|
-| 1.1.4 y 4.5 | Pagos, acta de aceptación y procedimiento de rechazo dependen del contrato | Al redactar [[08b-Contrato]] |
+| 1.1.4 y 4.5 | El borrador de contrato propone pagos, acta y rechazo; faltan revisión y acuerdo de las partes, incluida la comprobación de disponibilidad mensual | Antes de aprobar [[08b-Contrato]] |
 | 4.2, 6.5 y 8.7 | KPI de proceso y plan de medición de la calidad | Entrega 2 |
 | 5.1.1 | Puntos de Planning Poker preliminares | Sesión de votación del equipo |
 | 5.1.4 | Sin criterios formales de entrada y salida de la capacitación | Revisión del PMP 2.0 |
 | 8.2 | Sin criterios de éxito medibles por tipo de decisión | Revisión del PMP 2.0 |
-| 8.9 y Paso 7 | Caracterización con citas de los tres procesos críticos | Al completar 07c, 07d y 07e |
+| 8.9 y Paso 7 | Construcción tiene una adaptación preliminar sin citas verificadas; faltan las citas y las caracterizaciones completas de los tres procesos críticos | Al completar y verificar 07c, 07d y 07e |
